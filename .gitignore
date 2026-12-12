@@ -1,0 +1,24 @@
+# runtime data (keep the sample folder committed)
+data/sales.db
+data/sales.db-wal
+data/sales.db-shm
+data/uploads/
+*.log
+
+# python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# playwright artefacts
+test-results/
+playwright-report/
+node_modules/

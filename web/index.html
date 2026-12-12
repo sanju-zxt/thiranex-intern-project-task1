@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Thiranex Sales &amp; Revenue Analysis Dashboard — local, private, build-free analytics.">
+  <title>Thiranex · Sales &amp; Revenue Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='8' width='32' height='32' fill='%234F8CFF'/%3E%3Cpath d='M8 10h16M16 10v12M10 22h12' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Inline icon sprite (no external assets) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="ic-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 16V4m0 0 4 4m-4-4-4 4"/><path d="M4 20h16"/>
+      </symbol>
+      <symbol id="ic-demo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 7h16M4 12h16M4 17h10"/><circle cx="19" cy="17" r="2.5"/>
+      </symbol>
+      <symbol id="ic-export" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 4v12m0 0 4-4m-4 4-4-4"/><path d="M4 20h16"/>
+      </symbol>
+      <symbol id="ic-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+      </symbol>
+      <symbol id="ic-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 5h16M7 12h10M10 19h4"/>
+      </symbol>
+      <symbol id="ic-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="6.5"/><path d="m16.5 16.5 3.5 3.5"/>
+      </symbol>
+      <symbol id="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 6l12 12M18 6 6 18"/>
+      </symbol>
+      <symbol id="ic-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>
+      </symbol>
+      <symbol id="ic-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m9 6 6 6-6 6"/>
+      </symbol>
+      <symbol id="ic-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>
+      </symbol>
+      <symbol id="ic-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3h.01"/>
+      </symbol>
+      <symbol id="ic-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>
+      </symbol>
+      <symbol id="ic-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m4 17 5-5 4 4 7-8"/><path d="M14 8h6v6"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="app" class="app" data-view="dashboard">
+    <!-- Top bar -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <button id="btnFilters" class="icon-btn rail-toggle" type="button" aria-label="Open filters" aria-controls="filterRail" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#ic-filter"/></svg>
+        </button>
+        <div class="brand" aria-label="Thiranex Sales and Revenue">
+          <div class="brand-mark" aria-hidden="true">
+            <span class="brand-mark-text">TNX</span>
+          </div>
+          <div class="brand-name">
+            <span class="brand-product">Thiranex</span>
+            <span class="brand-sep" aria-hidden="true">·</span>
+            <span class="brand-sub">Sales &amp; Revenue</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <label class="dataset-picker" for="datasetSelect">
+          <svg class="icon icon-muted" aria-hidden="true"><use href="#ic-db"/></svg>
+          <span class="dataset-picker-label">Dataset</span>
+          <select id="datasetSelect" class="select-input dataset-select" aria-label="Select dataset">
+            <option value="">No dataset loaded</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btnDemo" class="btn btn-ghost" type="button" title="Load the built-in sample dataset">
+          <svg class="icon" aria-hidden="true"><use href="#ic-demo"/></svg>
+          <span class="btn-label">Demo data</span>
+        </button>
+        <button id="btnUpload" class="btn btn-ghost" type="button" title="Upload a CSV or Excel file">
+          <svg class="icon" aria-hidden="true"><use href="#ic-upload"/></svg>
+          <span class="btn-label">Upload</span>
+        </button>
+        <button id="btnExport" class="btn btn-ghost" type="button" title="Export filtered rows as CSV">
+          <svg class="icon" aria-hidden="true"><use href="#ic-export"/></svg>
+          <span class="btn-label">Export</span>
+        </button>
+        <button id="btnTheme" class="icon-btn" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg class="icon" aria-hidden="true"><use href="#ic-theme"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <!-- Left filter rail -->
+      <aside id="filterRail" class="rail" aria-label="Filters">
+        <div class="rail-inner">
+          <div class="rail-head">
+            <div>
+              <p class="rail-eyebrow">Workspace</p>
+              <h2 class="rail-title">Filters</h2>
+            </div>
+            <button id="rail-close" class="icon-btn rail-close-btn" type="button" aria-label="Close filters">
+              <svg class="icon" aria-hidden="true"><use href="#ic-close"/></svg>
+            </button>
+          </div>
+
+          <div class="rail-section">
+            <div class="field-label-row">
+              <label class="field-label" for="dateFrom">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-calendar"/></svg>
+                Date range
+              </label>
+            </div>
+            <div class="date-range">
+              <div class="date-field">
+                <span class="date-hint">From</span>
+                <input id="dateFrom" class="input" type="date" autocomplete="off">
+              </div>
+              <div class="date-field">
+                <span class="date-hint">To</span>
+                <input id="dateTo" class="input" type="date" autocomplete="off">
+              </div>
+            </div>
+            <div id="datePresets" class="preset-row" aria-label="Date presets">
+              <button type="button" class="preset chip" data-days="7">7D</button>
+              <button type="button" class="preset chip" data-days="30">30D</button>
+              <button type="button" class="preset chip" data-days="90">90D</button>
+              <button type="button" class="preset chip" data-days="365">1Y</button>
+              <button type="button" class="preset chip" data-days="0">All time</button>
+            </div>
+          </div>
+
+          <div class="rail-section">
+            <p class="field-label">Granularity</p>
+            <div id="granularity" class="seg-control" role="group" aria-label="Trend granularity">
+              <button type="button" class="gran seg-btn" data-gran="day">Day</button>
+              <button type="button" class="gran seg-btn" data-gran="week">Week</button>
+              <button type="button" class="gran seg-btn active" data-gran="month" aria-pressed="true">Month</button>
+              <button type="button" class="gran seg-btn" data-gran="quarter">Qtr</button>
+              <button type="button" class="gran seg-btn" data-gran="year">Year</button>
+            </div>
+          </div>
+
+          <div class="rail-section">
+            <label class="field-label" for="productSearch">Product / customer</label>
+            <div class="input-wrap">
+              <svg class="icon icon-muted input-icon" aria-hidden="true"><use href="#ic-search"/></svg>
+              <input id="productSearch" class="input input-with-icon" type="search" placeholder="Search product or customer…" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+
+          <div class="rail-section">
+            <p class="field-label">Region</p>
+            <div id="filterRegions" class="filter-group" data-filter="regions" data-label="All regions"></div>
+          </div>
+
+          <div class="rail-section">
+            <p class="field-label">Category</p>
+            <div id="filterCategories" class="filter-group" data-filter="categories" data-label="All categories"></div>
+          </div>
+
+          <div class="rail-section">
+            <p class="field-label">Channel</p>
+            <div id="filterChannels" class="filter-group" data-filter="channels" data-label="All channels"></div>
+          </div>
+
+          <div class="rail-section">
+            <p class="field-label">Segment</p>
+            <div id="filterSegments" class="filter-group" data-filter="segments" data-label="All segments"></div>
+          </div>
+
+          <div class="rail-footer">
+            <button id="btnResetFilters" class="btn btn-ghost btn-block" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#ic-reset"/></svg>
+              <span class="btn-label">Reset filters</span>
+            </button>
+            <p id="filterSummary" class="filter-summary" aria-live="polite">No dataset loaded</p>
+          </div>
+        </div>
+      </aside>
+      <div id="rail-backdrop" class="rail-backdrop" aria-hidden="true"></div>
+
+      <!-- Main content -->
+      <main class="main" id="mainContent" tabindex="-1">
+        <div class="main-head">
+          <div>
+            <p class="eyebrow">Overview</p>
+            <h1 class="page-title">Sales &amp; revenue performance</h1>
+            <p class="page-sub">Track revenue, profit, and demand across every dimension of your dataset.</p>
+          </div>
+          <div class="main-head-meta">
+            <span class="meta-pill" id="metaDatasetName" title="Active dataset">
+              <span class="meta-dot" aria-hidden="true"></span>
+              <span id="metaDatasetNameText">No dataset</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- KPI cards -->
+        <section class="section" aria-labelledby="kpi-heading">
+          <div class="section-head sr-only-wrap">
+            <h2 id="kpi-heading" class="sr-only">Key performance indicators</h2>
+          </div>
+          <div id="kpiGrid" class="kpi-grid" aria-live="polite">
+            <!-- KPI cards rendered by js/charts.js -->
+            <article class="kpi-card skeleton-card" aria-hidden="true">
+              <div class="skeleton skeleton-label"></div>
+              <div class="skeleton skeleton-value"></div>
+              <div class="skeleton skeleton-sub"></div>
+            </article>
+            <article class="kpi-card skeleton-card" aria-hidden="true">
+              <div class="skeleton skeleton-label"></div>
+              <div class="skeleton skeleton-value"></div>
+              <div class="skeleton skeleton-sub"></div>
+            </article>
+            <article class="kpi-card skeleton-card" aria-hidden="true">
+              <div class="skeleton skeleton-label"></div>
+              <div class="skeleton skeleton-value"></div>
+              <div class="skeleton skeleton-sub"></div>
+            </article>
+            <article class="kpi-card skeleton-card" aria-hidden="true">
+              <div class="skeleton skeleton-label"></div>
+              <div class="skeleton skeleton-value"></div>
+              <div class="skeleton skeleton-sub"></div>
+            </article>
+            <article class="kpi-card skeleton-card" aria-hidden="true">
+              <div class="skeleton skeleton-label"></div>
+              <div class="skeleton skeleton-value"></div>
+              <div class="skeleton skeleton-sub"></div>
+            </article>
+            <article class="kpi-card skeleton-card" aria-hidden="true">
+              <div class="skeleton skeleton-label"></div>
+              <div class="skeleton skeleton-value"></div>
+              <div class="skeleton skeleton-sub"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Charts grid -->
+        <section class="section" aria-labelledby="charts-heading">
+          <div class="section-head">
+            <div>
+              <h2 id="charts-heading" class="section-title">Performance breakdown</h2>
+              <p class="section-sub">Revenue, mix, and concentration across the selected window.</p>
+            </div>
+          </div>
+
+          <div class="chart-grid">
+            <article class="chart-card span-8">
+              <div class="chart-head">
+                <div>
+                  <h3 class="chart-title">Revenue &amp; profit trend</h3>
+                  <p class="chart-sub">How revenue, profit, and order volume move over time.</p>
+                </div>
+                <button class="icon-btn icon-btn-sm chart-help" type="button" title="Shows revenue and profit by the selected granularity. Use the granularity control to change the period." aria-label="About revenue and profit trend">
+                  <svg class="icon" aria-hidden="true"><use href="#ic-info"/></svg>
+                </button>
+              </div>
+              <div id="chartTrend" class="chart-body chart-body-lg" aria-label="Revenue and profit trend chart" role="img"></div>
+            </article>
+
+            <article class="chart-card span-4">
+              <div class="chart-head">
+                <div>
+                  <h3 class="chart-title">Category mix</h3>
+                  <p class="chart-sub">Revenue share by product category.</p>
+                </div>
+                <button class="icon-btn icon-btn-sm chart-help" type="button" title="Share of total revenue contributed by each category in the filtered view." aria-label="About category mix">
+                  <svg class="icon" aria-hidden="true"><use href="#ic-info"/></svg>
+                </button>
+              </div>
+              <div id="chartCategory" class="chart-body" aria-label="Category revenue mix chart" role="img"></div>
+            </article>
+
+            <article class="chart-card span-6">
+              <div class="chart-head">
+                <div>
+                  <h3 class="chart-title">Top products</h3>
+                  <p class="chart-sub">Highest-revenue products in the current filter.</p>
+                </div>
+                <button class="icon-btn icon-btn-sm chart-help" type="button" title="Ranked by revenue. Bars show revenue; hover for units, orders, profit and margin." aria-label="About top products">
+                  <svg class="icon" aria-hidden="true"><use href="#ic-info"/></svg>
+                </button>
+              </div>
+              <div id="chartProducts" class="chart-body" aria-label="Top products chart" role="img"></div>
+            </article>
+
+            <article class="chart-card span-6">
+              <div class="chart-head">
+                <div>
+                  <h3 class="chart-title">Region performance</h3>
+                  <p class="chart-sub">Revenue and orders by region.</p>
+                </div>
+                <button class="icon-btn icon-btn-sm chart-help" type="button" title="Compares revenue across regions for the selected filters." aria-label="About region performance">
+                  <svg class="icon" aria-hidden="true"><use href="#ic-info"/></svg>
+                </button>
+              </div>
+              <div id="chartRegion" class="chart-body" aria-label="Region performance chart" role="img"></div>
+            </article>
+
+            <article class="chart-card span-4">
+              <div class="chart-head">
+                <div>
+                  <h3 class="chart-title">Channel split</h3>
+                  <p class="chart-sub">Where revenue is coming from.</p>
+                </div>
+                <button class="icon-btn icon-btn-sm chart-help" type="button" title="Revenue distribution by sales channel." aria-label="About channel split">
+                  <svg class="icon" aria-hidden="true"><use href="#ic-info"/></svg>
+                </button>
+              </div>
+              <div id="chartChannel" class="chart-body" aria-label="Channel split chart" role="img"></div>
+            </article>
+
+            <article class="chart-card span-4">
+              <div class="chart-head">
+                <div>
+                  <h3 class="chart-title">Weekday pattern</h3>
+                  <p class="chart-sub">Order and revenue rhythm through the week.</p>
+                </div>
+                <button class="icon-btn icon-btn-sm chart-help" type="button" title="Revenue by day of week (Mon–Sun) for the filtered period." aria-label="About weekday pattern">
+                  <svg class="icon" aria-hidden="true"><use href="#ic-info"/></svg>
+                </button>
+              </div>
+              <div id="chartWeekday" class="chart-body" aria-label="Weekday pattern chart" role="img"></div>
+            </article>
+
+            <article class="chart-card span-4">
+              <div class="chart-head">
+                <div>
+                  <h3 class="chart-title">Revenue concentration</h3>
+                  <p class="chart-sub">Pareto view of cumulative revenue.</p>
+                </div>
+                <button class="icon-btn icon-btn-sm chart-help" type="button" title="Products ranked by revenue with cumulative share. A steep curve means revenue is concentrated in few products." aria-label="About revenue concentration">
+                  <svg class="icon" aria-hidden="true"><use href="#ic-info"/></svg>
+                </button>
+              </div>
+              <div id="chartPareto" class="chart-body" aria-label="Revenue concentration pareto chart" role="img"></div>
+            </article>
+
+            <article class="chart-card span-12">
+              <div class="chart-head">
+                <div>
+                  <h3 class="chart-title">Category × period heatmap</h3>
+                  <p class="chart-sub">Revenue intensity across top categories and recent periods.</p>
+                </div>
+                <button class="icon-btn icon-btn-sm chart-help" type="button" title="Heatmap of revenue by period (x) and category (y). Darker/brighter cells indicate higher revenue." aria-label="About category period heatmap">
+                  <svg class="icon" aria-hidden="true"><use href="#ic-info"/></svg>
+                </button>
+              </div>
+              <div id="chartHeatmap" class="chart-body chart-body-md" aria-label="Category by period heatmap" role="img"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Insights + table -->
+        <section class="section bottom-grid" aria-label="Insights and records">
+          <article class="panel-card insights-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Automated</p>
+                <h2 class="section-title">Insights</h2>
+                <p class="section-sub">Rule-based signals computed from the filtered data.</p>
+              </div>
+              <span class="panel-badge" aria-hidden="true">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-trend"/></svg>
+                Live
+              </span>
+            </div>
+            <div id="insightsList" class="insights-list" aria-live="polite">
+              <!-- Insights rendered by js/insights.js -->
+            </div>
+          </article>
+
+          <article class="panel-card table-panel">
+            <div class="panel-head panel-head-wrap">
+              <div>
+                <p class="eyebrow">Records</p>
+                <h2 class="section-title">Filtered transactions</h2>
+                <p class="section-sub">The most recent rows matching the active filters.</p>
+              </div>
+              <div class="table-tools">
+                <label class="input-wrap table-search-wrap" for="tableSearch">
+                  <svg class="icon icon-muted input-icon" aria-hidden="true"><use href="#ic-search"/></svg>
+                  <span class="sr-only">Search table rows</span>
+                  <input id="tableSearch" class="input input-with-icon" type="search" placeholder="Search rows…" autocomplete="off" spellcheck="false">
+                </label>
+              </div>
+            </div>
+
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Filtered transactions table" aria-describedby="tableInfo">
+              <table class="data-table">
+                <thead>
+                  <tr id="tableHead">
+                    <th scope="col">Date</th>
+                    <th scope="col">Order</th>
+                    <th scope="col">Product</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Region</th>
+                    <th scope="col">Channel</th>
+                    <th scope="col" class="num">Qty</th>
+                    <th scope="col" class="num">Revenue</th>
+                    <th scope="col" class="num">Profit</th>
+                  </tr>
+                </thead>
+                <tbody id="tableBody">
+                  <tr class="table-empty-row">
+                    <td colspan="9">
+                      <div class="table-empty">
+                        <p class="table-empty-title">No rows to display</p>
+                        <p class="table-empty-sub">Load a dataset to see transactions here.</p>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-footer">
+              <p id="tableInfo" class="table-info" aria-live="polite">Showing 0 rows</p>
+              <div class="table-pager">
+                <button id="tablePrev" class="btn btn-ghost btn-sm" type="button" aria-label="Previous page">
+                  <svg class="icon icon-sm" aria-hidden="true" style="transform:scaleX(-1)"><use href="#ic-chevron"/></svg>
+                  <span class="btn-label">Prev</span>
+                </button>
+                <button id="tableNext" class="btn btn-ghost btn-sm" type="button" aria-label="Next page">
+                  <span class="btn-label">Next</span>
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-chevron"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <footer class="app-footer">
+          <p class="footer-left">
+            <span class="footer-brand">Thiranex</span>
+            <span class="footer-sep" aria-hidden="true">/</span>
+            <span>Sales &amp; Revenue Dashboard</span>
+          </p>
+          <p class="footer-right">
+            <span class="footer-muted">FastAPI · pandas · SQLite · ECharts</span>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <span class="footer-muted">Data stays local</span>
+          </p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Empty state (shown when no dataset) -->
+  <div id="emptyState" class="empty-state" aria-live="polite">
+    <div class="empty-card">
+      <div class="empty-icon" aria-hidden="true">
+        <svg class="icon icon-xl"><use href="#ic-trend"/></svg>
+      </div>
+      <p class="eyebrow">Thiranex Analytics</p>
+      <h2 class="empty-title">See your sales clearly.</h2>
+      <p class="empty-sub">Load the built-in demo dataset to explore the dashboard, or upload your own CSV/Excel file. Your data stays on this machine.</p>
+      <div class="empty-actions">
+        <button id="emptyDemoBtn" class="btn btn-primary" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#ic-demo"/></svg>
+          <span class="btn-label">Load demo dataset</span>
+        </button>
+        <label class="btn btn-ghost" for="uploadFile" id="emptyUploadLabel">
+          <svg class="icon" aria-hidden="true"><use href="#ic-upload"/></svg>
+          <span class="btn-label">Upload a file</span>
+        </label>
+      </div>
+      <p class="empty-note">Supports <span class="pill">.csv</span> <span class="pill">.xlsx</span> <span class="pill">.xls</span></p>
+    </div>
+  </div>
+
+  <!-- Upload modal -->
+  <div id="uploadModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="uploadModalTitle">
+    <div class="modal-backdrop" data-modal-close="true"></div>
+    <div class="modal-panel" role="document">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Import</p>
+          <h2 id="uploadModalTitle" class="modal-title">Upload a dataset</h2>
+          <p class="modal-sub">CSV or Excel. Columns are mapped automatically.</p>
+        </div>
+        <button id="uploadClose" class="icon-btn" type="button" aria-label="Close upload dialog">
+          <svg class="icon" aria-hidden="true"><use href="#ic-close"/></svg>
+        </button>
+      </div>
+
+      <form id="uploadForm" class="upload-form" novalidate>
+        <div id="uploadDrop" class="upload-drop" tabindex="0">
+          <div class="upload-drop-icon" aria-hidden="true">
+            <svg class="icon icon-lg"><use href="#ic-upload"/></svg>
+          </div>
+          <p class="upload-drop-title"><span class="linkish">Choose a file</span> or drag it here</p>
+          <p class="upload-drop-sub">.csv, .xlsx, .xls — kept locally in this workspace</p>
+          <input id="uploadFile" class="upload-file-input" type="file" name="file" accept=".csv,.xlsx,.xls,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+          <p id="uploadFileName" class="upload-file-name" aria-live="polite"></p>
+        </div>
+
+        <label class="field-block" for="uploadName">
+          <span class="field-label">Dataset name <span class="field-optional">(optional)</span></span>
+          <input id="uploadName" class="input" type="text" name="name" placeholder="e.g. Q4 sales export" maxlength="80" autocomplete="off">
+        </label>
+
+        <p id="uploadStatus" class="upload-status" role="status" aria-live="polite"></p>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="uploadCancelBtn" data-modal-close="true">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="uploadSubmitBtn">
+            <span class="btn-label">Upload dataset</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Loading overlay -->
+  <div id="loading" class="loading-overlay" aria-hidden="true" aria-live="polite">
+    <div class="loading-card" role="status">
+      <div class="spinner" aria-hidden="true">
+        <span class="spinner-ring"></span>
+      </div>
+      <p class="loading-title">Crunching numbers</p>
+      <p class="loading-sub">Loading your dashboard…</p>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toast" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- App scripts (classic scripts, order matters) -->
+  <script src="vendor/echarts.min.js" defer></script>
+  <script src="js/format.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/state.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/table.js" defer></script>
+  <script src="js/insights.js" defer></script>
+  <script src="js/filters.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.27
+pandas>=2.0
+openpyxl>=3.1
+python-multipart>=0.0.9
+pydantic>=2.5
+
+# optional database connectors, pure-python on purpose (no compiled wheels:
+# this machine's Application Control policy blocks compiled .pyd files)
+pg8000>=1.30
+PyMySQL>=1.1
