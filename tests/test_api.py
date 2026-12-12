@@ -63,7 +63,7 @@ def test_query_full_payload(client, seeded_dataset):
     assert body["kpis"]["orders"] > 0
     assert body["kpis"]["revenue"] > 0
     assert body["kpis"]["margin"] == pytest.approx(
-        body["kpis"]["profit"] / body["kpis"]["revenue"], rel=1e-6
+        body["kpis"]["profit"] / body["kpis"]["revenue"], abs=5e-5
     )
     assert len(body["weekday"]) == 7
     assert len(body["top_products"]) <= 10

@@ -1,0 +1,38 @@
+# Keep the build context small and secret-free.
+# The image only needs app/, web/ and scripts/ (see Dockerfile).
+
+# python environments + caches
+.venv
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.ruff_cache
+.mypy_cache
+
+# runtime databases (never bake state or test rows into an image)
+data/sales.db*
+data/uploads
+*.log
+
+# vcs / ci
+.git
+.gitignore
+.github
+
+# test + tooling artefacts
+tests
+node_modules
+test-results
+playwright-report
+
+# documentation (README stays: it is small and useful in `docker run` shells)
+docs
+*.md
+!README.md
+
+# container metadata / host launchers
+Dockerfile
+.dockerignore
+run.ps1
+run.sh

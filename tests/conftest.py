@@ -100,7 +100,7 @@ def seeded_dataset(seed_rows) -> dict:
     rows = seed_rows
     with db.get_conn() as conn:
         conn.execute(db.dataset_table_ddl(table))
-        columns = [c.name for c in conn.execute(f'PRAGMA table_info("{table}")')]
+        columns = [c["name"] for c in conn.execute(f'PRAGMA table_info("{table}")')]
         placeholders = ", ".join("?" for _ in columns)
         conn.executemany(
             f'INSERT INTO "{table}" ({", ".join(columns)}) VALUES ({placeholders})',
